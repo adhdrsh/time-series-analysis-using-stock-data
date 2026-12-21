@@ -1,6 +1,6 @@
 # Time Series Patterns in Stock Prices
 
-Trend, seasonal, cyclic — three patterns every time series textbook defines and few people actually look for in real data. This project takes 5 years of daily closing prices for three companies chosen because each one shows a different pattern cleanly, and checks the pattern against the numbers instead of just eyeballing the chart.
+Built alongside my time series coursework: trend, seasonal and cyclic are the three patterns the course defines first, and this project checks whether they actually show up in real data. It takes 5 years of daily closing prices for three companies chosen because each one shows a different pattern cleanly, and checks the pattern against the numbers instead of just eyeballing the chart.
 
 ## The three patterns, in one table
 
@@ -58,6 +58,13 @@ jupyter notebook stock_time_series_analysis.ipynb
 ```
 
 Run all cells top to bottom: it pulls 5 years of daily data for the three tickers, saves the CSVs, plots price with 30-day and 90-day moving averages, and builds an interactive Plotly version for zooming into peaks and troughs.
+
+## What this covers from the course
+
+- Identifying trend / seasonal / cyclic components in a real series
+- Moving-average smoothing (30-day and 90-day) to separate signal from daily noise
+- Monthly aggregation to expose seasonality
+- Volatility and drawdown as basic risk summaries
 
 ## Limitations / next steps
 
