@@ -1,64 +1,66 @@
 # Time Series Patterns in Stock Prices
 
-Every stock chart looks like noise until you zoom out far enough to see the shape underneath it. This project picks three companies where that underlying shape lines up almost perfectly with one of the three classic time series patterns — trend, seasonal, and cyclic — and uses 5 years of real closing price data to show it, not just describe it.
+Trend, seasonal, cyclic — three patterns every time series textbook defines and few people actually look for in real data. This project takes 5 years of daily closing prices for three companies chosen because each one shows a different pattern cleanly, and checks the pattern against the numbers instead of just eyeballing the chart.
 
-## The companies
+## The three patterns, in one table
 
-| Company | Ticker | Pattern | Why this one |
-|---|---|---|---|
-| Nvidia | NVDA | Trend | AI/GPU demand has pushed the stock in one direction for years, dips get absorbed and the climb resumes |
-| Coca-Cola | KO | Seasonal | Beverage demand rises every summer, same months, every year |
-| Adidas | ADS.DE | Cyclic | Multi-year boom-bust swings tied to football tournament cycles, not the calendar |
+| Company | Ticker | Pattern | Start (16 Jul 2021) | End (16 Jul 2026) | 5-yr return | Annualised volatility | Max drawdown |
+|---|---|---|---|---|---|---|---|
+| Nvidia | NVDA | Trend | $18.16 | $206.79 | **+1,039%** | 51.8% | -66.4% |
+| Coca-Cola | KO | Seasonal | $56.40 | $84.28 | +49.4% | 16.4% | -20.9% |
+| Adidas | ADS.DE | Cyclic | €311.90 | €182.95 | -41.3% | 34.6% | -72.1% |
 
-## What's in this repo
-
-```
-├── data/
-│   ├── NVDA.csv
-│   ├── KO.csv
-│   └── ADS_DE.csv
-├── images/
-│   ├── NVDA_chart.png
-│   ├── KO_chart.png
-│   ├── ADS_DE_chart.png
-│   └── KO_monthly_seasonality.png
-├── stock_timeseries_analysis.ipynb
-└── README.md
-```
-
-## How to run it yourself
-
-```bash
-pip install yfinance pandas matplotlib plotly jupyter
-jupyter notebook stock_timeseries_analysis.ipynb
-```
-
-Run all cells top to bottom. It pulls 5 years of daily data for all three tickers, saves the raw CSVs, plots price with 30-day and 90-day moving averages, and also gives you an interactive Plotly version you can zoom and scrub through which helps us understand peaks and lows across both broader and shorter timelines.
-
----
+Same market, same 5 years, three completely different shapes. That contrast is the point.
 
 ## Nvidia — trend
 
 ![NVDA chart](images/NVDA_chart.png)
 
-Nvidia went from about $20 in mid-2021 to over $210 by mid-2026. Along the way there's a rough patch in late 2022 where it drops to around $15, and another dip in early 2025 down to about $95 — both look scary in the moment, but neither one breaks the climb. The 90-day average line barely dips, it just keeps sloping upward the entire way through. That's the whole definition of a trend right there: a sustained direction that survives its own pullbacks, with no repeating rhythm to when those pullbacks happen. Compare that to the other two charts and Nvidia is the only one that never really comes back down to where it started.
+A trend is a sustained direction that survives its own pullbacks. Nvidia is the textbook case: $18 to $207 in five years, and even a -66% drawdown in 2022 (down to about $11) didn't reverse it — the 90-day moving average kept sloping up through both the 2022 crash and the early-2025 dip. The pullbacks have no repeating rhythm; the direction does all the work.
 
 ## Coca-Cola — seasonal
 
 ![KO chart](images/KO_chart.png)
 
-KO is messier to eyeball than Nvidia, but it moves in a series of repeating up-down waves, roughly one per year, layered on top of a slow overall climb from around $56 to $84. On the daily chart alone this could pass for noise. What actually confirms seasonality is grouping the price by calendar month across all 5 years (see `KO_monthly_seasonality.png`) — warmer months average out higher than colder ones, consistently, year after year. Nobody's buying more Coke in January. The key thing that makes this seasonal and not cyclic is that the repetition is locked to the calendar. Same months, every year, no exceptions.
+![KO monthly seasonality](images/KO_monthly_seasonality.png)
+
+Seasonality is repetition locked to the calendar. On the daily chart KO just looks like slow climb plus noise (+49% over 5 years, the lowest volatility of the three at 16.4%). Grouping closing prices by calendar month across all 5 years is what exposes it: average prices peak in April–June (~$67–68) and trough in September–October (~$61–62). One caveat worth stating plainly: raw monthly averages are partly confounded by the overall upward trend, so this is evidence of a seasonal shape, not a clean seasonal decomposition. Detrending first (e.g. STL) is the obvious next step.
 
 ## Adidas — cyclic
 
 ![ADS.DE chart](images/ADS_DE_chart.png)
 
-Adidas starts near $335 in 2021, and by late 2022 it's crashed all the way down to about $95 — over a year of straight decline. Then it climbs back up to roughly $260 by early 2025, only to fall again to around $135 in 2026, before starting to recover once more. That's a full boom-bust wave roughly every 2-3 years, and the next one won't necessarily take the same amount of time as the last. Compare that to Coca-Cola's tidy yearly waves — Adidas swings on a much longer, irregular timeline, which tracks with what's actually driving it: major football tournaments (World Cup, Euros) that happen every 2 to 4 years, not on a fixed annual schedule. That irregular gap between peaks is exactly what separates cyclic from seasonal.
+A cycle repeats too, but not on a fixed schedule. Adidas fell from ~€312 to ~€94 by late 2022, recovered to ~€260 by early 2025, then dropped again — boom-bust waves every 2–3 years, with a -72% maximum drawdown, the deepest of the three. The irregular gap between peaks is what separates cyclic from seasonal: the driver (major football tournaments, every 2–4 years) isn't tied to the calendar.
 
----
+## How to tell them apart
 
-## The basis of Classification
+- **Trend** — sustained direction, no repetition (Nvidia)
+- **Seasonal** — fixed period, tied to the calendar, every year (Coca-Cola)
+- **Cyclic** — variable period, tied to something external (Adidas)
 
-**Seasonal** = fixed period, tied to the calendar, happens every year without fail (Coca-Cola).
-**Cyclic** = variable period, tied to something external, and the gap between peaks isn't constant (Adidas).
-**Trend** = no repetition at all, just a sustained direction that survives its own dips (Nvidia).
+## Repo layout
+
+```
+├── data/            # daily OHLCV + 30/90-day moving averages, Jul 2021 – Jul 2026
+│   ├── NVDA.csv
+│   ├── KO.csv
+│   └── ADS_DE.csv
+├── images/          # charts used above
+├── stock_time_series_analysis.ipynb
+└── README.md
+```
+
+## Run it
+
+```bash
+pip install yfinance pandas matplotlib plotly jupyter
+jupyter notebook stock_time_series_analysis.ipynb
+```
+
+Run all cells top to bottom: it pulls 5 years of daily data for the three tickers, saves the CSVs, plots price with 30-day and 90-day moving averages, and builds an interactive Plotly version for zooming into peaks and troughs.
+
+## Limitations / next steps
+
+- KO seasonality should be checked after detrending (STL decomposition) rather than on raw monthly averages.
+- Pattern labels are assigned by inspection + summary stats; a formal test (e.g. autocorrelation at lag 252 for seasonality) would harden the claim.
+- Prices are unadjusted closes for the headline returns; dividend-paying KO would look slightly better on adjusted close.
