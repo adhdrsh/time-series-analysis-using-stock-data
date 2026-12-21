@@ -1,6 +1,6 @@
 # Time Series Patterns in Stock Prices
 
-Built alongside my time series coursework: trend, seasonal and cyclic are the three patterns the course defines first, and this project checks whether they actually show up in real data. It takes 5 years of daily closing prices for three companies chosen because each one shows a different pattern cleanly, and checks the pattern against the numbers instead of just eyeballing the chart.
+Built alongside the time series coursework in my M.Sc. Integrated Data Science programme at SASTRA (Thanjavur): trend, seasonal and cyclic are the three patterns the course defines first, and this project checks whether they actually show up in real data. It takes 5 years of daily closing prices for three companies chosen because each one shows a different pattern cleanly, and checks the pattern against the numbers instead of just eyeballing the chart.
 
 ## The three patterns, in one table
 
